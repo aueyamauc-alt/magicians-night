@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="MAGICIAN’S NIGHT">
 <meta property="og:title" content="サンミュージック presents MAGICIAN’S NIGHT（マジシャンズナイト）">
 <meta property="og:description" content="TAKUYAほか有名プロマジシャンが出演するマジックショー。会場はグランドプリンスホテル大阪ベイ B.B.S.。開催日・料金は近日発表、先行案内を受付中です。">
-<meta property="og:url" content="https://aueyamauc-alt.github.io/magicians-night/">
+<meta property="og:url" content="https://aueyamauc-alt.github.io/magicians-night/?v=2">
 <meta property="og:image" content="https://aueyamauc-alt.github.io/magicians-night/img/share-sunmusic.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -794,8 +794,8 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
     <div class="share rv">
       <p><span class="l-ja">一緒に行きたい方に、このページを送る</span><span class="l-en">Send this page to someone you’d like to go with</span></p>
       <div>
-        <a class="sh line" id="sh-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Faueyamauc-alt.github.io%2Fmagicians-night%2F" target="_blank" rel="noopener">LINE</a>
-        <a class="sh" id="sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Faueyamauc-alt.github.io%2Fmagicians-night%2F&amp;text=%E3%82%B5%E3%83%B3%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF%20presents%20MAGICIAN%E2%80%99S%20NIGHT" target="_blank" rel="noopener">X</a>
+        <a class="sh line" id="sh-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Faueyamauc-alt.github.io%2Fmagicians-night%2F%3Fv%3D2" target="_blank" rel="noopener">LINE</a>
+        <a class="sh" id="sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Faueyamauc-alt.github.io%2Fmagicians-night%2F%3Fv%3D2&amp;text=%E3%82%B5%E3%83%B3%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF%20presents%20MAGICIAN%E2%80%99S%20NIGHT" target="_blank" rel="noopener">X</a>
         <button class="sh" type="button" id="sh-copy"><span class="l-ja">リンクをコピー</span><span class="l-en">Copy link</span></button>
       </div>
     </div>
@@ -980,7 +980,7 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
   }
   var cp=document.getElementById('sh-copy');
   cp.addEventListener('click',function(){
-    var u='https://aueyamauc-alt.github.io/magicians-night/'+(isEN()?'#en':'');
+    var u='https://aueyamauc-alt.github.io/magicians-night/?v=2'+(isEN()?'#en':'');
     function ok(){cp.textContent=L('コピーしました','Copied');setTimeout(function(){cp.innerHTML='<span class="l-ja">リンクをコピー</span><span class="l-en">Copy link</span>'},1800)}
     if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('URL',u)});else prompt('URL',u);
   });
