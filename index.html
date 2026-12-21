@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAGICIAN’S NIGHT">
-<meta property="og:title" content="Mr.マリック presents MAGICIAN’S NIGHT（マジシャンズナイト）">
-<meta property="og:description" content="Mr.マリックがLIVE出演。右腕TAKUYAほか有名プロマジシャンが出演するマジックショー。会場はグランドプリンスホテル大阪ベイ B.B.S.。開催日・料金は近日発表、先行案内を受付中です。">
+<meta property="og:title" content="サンミュージック presents MAGICIAN’S NIGHT（マジシャンズナイト）">
+<meta property="og:description" content="TAKUYAほか有名プロマジシャンが出演するマジックショー。会場はグランドプリンスホテル大阪ベイ B.B.S.。開催日・料金は近日発表、先行案内を受付中です。">
 <meta property="og:url" content="https://aueyamauc-alt.github.io/magicians-night/">
 <meta property="og:image" content="https://aueyamauc-alt.github.io/magicians-night/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
-<meta name="description" content="Mr.マリック presents MAGICIAN’S NIGHT。Mr.マリックがLIVE出演、右腕TAKUYAほか有名プロマジシャンが出演するマジック公演。グランドプリンスホテル大阪ベイ B.B.S.にて。主催 サンミュージックプロダクション。">
+<meta name="description" content="サンミュージック presents MAGICIAN’S NIGHT。TAKUYAほか有名プロマジシャンが出演するマジック公演。グランドプリンスホテル大阪ベイ B.B.S.にて。supported by サンミュージック。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -100,7 +100,7 @@ p{margin:0}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
   radial-gradient(circle 420px at var(--mx,50%) var(--my,38%),rgba(255,236,190,.20),transparent 70%),
   radial-gradient(ellipse 80% 70% at 50% 45%,rgba(10,10,16,.35),rgba(10,10,16,.92) 80%)}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;z-index:-1;background:linear-gradient(180deg,transparent,var(--bg))}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;z-index:-1;background:linear-gradient(180deg,transparent,var(--bg2))}
 #dust{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 .hero .wrap{padding-block:72px 150px;display:grid;justify-items:center;width:100%}
 .photo-note{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:12px;font-size:11px;color:var(--sub);letter-spacing:.08em}
@@ -145,27 +145,19 @@ p{margin:0}
 .portrait .empty svg{width:46%;max-width:120px;opacity:.75}
 .portrait .empty span{font-size:11px;letter-spacing:.2em;color:var(--sub)}
 .portrait.noimg img{display:none}
-.portrait img[src$="maric.jpg"]{object-position:50% 0;background:#fff}
 .portrait img[src$="takuya.jpg"]{object-position:42% 20%}
 .face .card-ph img[src$="takuya.jpg"]{object-position:38% 30%}
 .portrait.noimg .empty{display:grid}
 .faces{display:flex;align-items:flex-end;justify-content:center;gap:clamp(20px,5vw,64px);margin-top:34px;animation:fade 1s 1.1s both}
 .fc{margin:0;display:grid;justify-items:center;gap:12px}
 .oval{border-radius:50%/42%;box-shadow:0 0 0 1px var(--gold),0 0 0 7px rgba(10,10,16,.6),0 0 0 8px rgba(201,164,92,.45),0 20px 50px rgba(0,0,0,.6)}
-.fc-m .oval{width:clamp(110px,14vw,170px);aspect-ratio:4/5}
 .fc-t .oval{width:clamp(150px,20vw,240px);aspect-ratio:4/5}
 .fc figcaption{display:grid;justify-items:center;gap:2px;line-height:1.2}
 .fc .k{font-family:var(--f-deco);font-size:11px;letter-spacing:.45em;padding-left:.45em;color:var(--gold)}
 .fc b{font-family:var(--f-deco);font-weight:600;letter-spacing:.18em;padding-left:.18em}
-.fc-m b{font-family:var(--f-mincho);font-size:clamp(16px,1.8vw,20px);letter-spacing:.12em}
 .fc-t b{font-size:clamp(30px,4.4vw,48px)}
 .fc .r{font-family:var(--f-mincho);font-size:clamp(12px,1.4vw,15px);letter-spacing:.14em;color:var(--gold2);margin-top:4px}
-.fc-m .oval .empty svg{width:56%}
 
-.live{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-family:var(--f-deco);font-weight:600;font-size:11px;letter-spacing:.18em;padding:2px 9px 2px 8px;border-radius:2px;line-height:1.5;white-space:nowrap}
-.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
-.fc-m figcaption .live{margin-top:6px}
 .fc .more{font-family:var(--f-mincho);font-size:clamp(11.5px,1.3vw,13.5px);letter-spacing:.12em;color:var(--ink);margin-top:6px;border-top:1px solid var(--rule);padding-top:6px}
 .guests{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;margin:72px auto 0;max-width:900px;border:1px solid var(--rule);background:var(--card);padding:36px 44px}
 .gcards{display:flex}
@@ -191,7 +183,6 @@ html[lang="en"] .head h2{letter-spacing:.08em;padding-left:.08em}
 .portrait .empty .q{font-family:var(--f-deco);font-weight:600;font-size:clamp(44px,6vw,80px);line-height:1;color:var(--gold2);text-shadow:0 0 24px rgba(201,164,92,.55);animation:qpulse 3.2s ease-in-out infinite}
 @keyframes qpulse{50%{opacity:.55;text-shadow:0 0 8px rgba(201,164,92,.3)}}
 .portrait .empty:has(.q) svg{display:none}
-.fc-m .portrait .empty .q{font-size:clamp(32px,4vw,54px)}
 .cast-cap .cast{font-family:var(--f-mincho);font-size:clamp(20px,2.6vw,30px);letter-spacing:.14em;padding-left:.14em}
 .prof h3.cast-h{font-family:var(--f-mincho);font-weight:600;font-size:clamp(26px,4vw,44px);letter-spacing:.1em;line-height:1.5;margin-top:8px;word-break:keep-all;overflow-wrap:anywhere}
 .face .who b{font-size:17px!important;letter-spacing:.16em!important;padding-left:.16em!important}
@@ -199,7 +190,17 @@ html[lang="en"] .head h2{letter-spacing:.08em;padding-left:.08em}
 .cast-cap{display:grid;justify-items:center;gap:2px;margin-top:22px;line-height:1.3;animation:fade 1s 2.3s both}
 .cast-cap .k{font-family:var(--f-deco);font-size:11px;letter-spacing:.45em;padding-left:.45em;color:var(--gold)}
 .cast-cap .r{font-family:var(--f-mincho);font-size:clamp(12px,1.4vw,15px);letter-spacing:.14em;color:var(--gold2);margin-top:4px}
-@media (max-width:560px){.faces{gap:12px}.fc-m .oval{width:84px}.fc-t .oval{width:130px}}
+@media (max-width:560px){.faces{gap:12px}.fc-t .oval{width:130px}}
+
+/* ---------- hero: one portrait, with face-down cards for the magicians still to be announced ---------- */
+.faces.solo{--ow:clamp(168px,44vw,220px)}
+.faces.solo .fc-t{position:relative;isolation:isolate}
+.faces.solo .fc-t .oval{width:var(--ow)}
+.peek{position:absolute;z-index:-1;top:calc(var(--ow)*.26);width:calc(var(--ow)*.34);aspect-ratio:5/7;border-radius:7px;background:repeating-linear-gradient(45deg,#6E1422 0 6px,#86192B 6px 12px);border:4px solid var(--paper);box-shadow:0 10px 24px rgba(0,0,0,.55);display:grid;place-items:center;font-family:var(--f-deco);font-weight:600;font-size:calc(var(--ow)*.13);color:var(--gold2);animation:peekL 1s 1.5s both}
+.peek.pl{left:calc(50% - var(--ow)*.84);--r:-14deg}
+.peek.pr{left:calc(50% + var(--ow)*.5);--r:14deg;animation-name:peekR}
+@keyframes peekL{from{opacity:0;transform:translateX(40%) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes peekR{from{opacity:0;transform:translateX(-40%) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
 
 /* ---------- hero call to action ---------- */
 .hero-copy{display:contents}
@@ -222,16 +223,16 @@ html[lang="en"] .head h2{letter-spacing:.08em;padding-left:.08em}
   .h1-main{font-size:clamp(60px,6.6vw,98px)}
   .hero .lead{margin-top:22px}
   .faces{margin-top:0;align-self:center}
-  .fc-m .oval{width:clamp(130px,12vw,168px)}
   .fc-t .oval{width:clamp(190px,18vw,250px)}
+  .faces.solo{--ow:clamp(230px,21vw,290px)}
   .photo-note{top:auto;bottom:112px}
   .hero-copy{padding-right:24px}
   html[lang="en"] .hero .lead{letter-spacing:.06em;font-size:clamp(17px,1.6vw,20px)}
 }
 
 /* ---------- info bar ---------- */
-.bar{position:relative;z-index:2;margin-top:-100px}
-.bar-in{background:rgba(24,24,36,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--rule);display:grid;grid-template-columns:.75fr 1.9fr 1fr 1fr 1fr auto;align-items:center}
+.bar{position:relative;z-index:2;margin-top:-100px;display:flow-root;background:linear-gradient(180deg,transparent 100px,var(--bg2) 100px)}
+.bar-in{background:rgba(24,24,36,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--rule);display:grid;grid-template-columns:.8fr 1.9fr 1fr 1fr auto;align-items:center}
 .nb{display:inline-block}
 .bar-in .v dd{white-space:normal;font-size:15px;line-height:1.45}
 .bar-in div{padding:20px 22px;border-right:1px solid var(--rule);min-width:0}
@@ -240,7 +241,7 @@ html[lang="en"] .head h2{letter-spacing:.08em;padding-left:.08em}
 .bar dd small{font-size:12px;font-weight:500;color:var(--sub)}
 .bar .btn{margin:0 22px;padding:14px 26px}
 .bar-in dl{display:contents}
-@media (max-width:1000px){.bar-in{grid-template-columns:1fr 1fr}.bar-in div{border-bottom:1px solid var(--rule)}.bar-in div:nth-child(2n){border-right:0}.bar .btn{grid-column:1/-1;margin:18px}.bar-in .v{display:none}.bar-in div:nth-child(4){border-right:1px solid var(--rule)}.bar-in div:nth-child(3),.bar-in div:nth-child(5){border-right:0}}
+@media (max-width:1000px){.bar-in{grid-template-columns:repeat(3,1fr);align-items:stretch}.bar dd small{display:block}.bar-in div{border-bottom:1px solid var(--rule);padding:16px 10px;text-align:center}.bar-in div:nth-child(4){border-right:0}.bar .btn{grid-column:1/-1;margin:18px}.bar-in .v{display:none}.bar dd{font-size:15px;white-space:normal;line-height:1.4}}
 
 /* ---------- section heading ---------- */
 section{padding-block:110px;position:relative}
@@ -284,20 +285,6 @@ section{padding-block:110px;position:relative}
 .prof .fine{font-size:12px;color:var(--sub);margin-top:22px}
 @media (max-width:860px){.starring{grid-template-columns:1fr;gap:40px}.bigcard{max-width:300px;width:100%;margin:0 auto}}
 
-/* ---------- lineage ---------- */
-.lineage{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;position:relative}
-.lineage::before{content:"";position:absolute;left:16.6%;right:16.6%;top:75px;height:1px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
-.ln{display:grid;justify-items:center;text-align:center;padding:0 22px;min-width:0}
-.ln .dot{width:150px;height:150px;border-radius:50%;border:1px solid var(--gold);background:var(--bg2);display:grid;place-items:center;position:relative;font-family:var(--f-deco);font-size:28px;color:var(--gold2)}
-.ln .dot::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid var(--rule);pointer-events:none}
-.ln .dot .circ{position:absolute;inset:6px;border-radius:50%}
-.ln.now .dot{font-size:44px}
-.ln .k{font-family:var(--f-deco);font-size:12px;letter-spacing:.4em;color:var(--gold);margin-top:22px}
-.ln h3{font-family:var(--f-mincho);font-size:21px;letter-spacing:.12em;margin-top:4px}
-.ln p{color:var(--sub);font-size:13.5px;margin-top:10px;max-width:22em}
-.ln.now .dot{background:var(--gold);color:#14110A}
-@media (max-width:760px){.lineage{grid-template-columns:1fr;gap:40px}.lineage::before{display:none}}
-.disclaimer{margin:54px auto 0;max-width:760px;border:1px solid var(--rule);padding:16px 22px;font-size:13px;color:var(--sub);text-align:center}
 
 /* ---------- show ---------- */
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:64px}
@@ -409,6 +396,7 @@ section{padding-block:110px;position:relative}
 .seal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid var(--rule)}
 .seal b{font-family:var(--f-deco);font-weight:600;font-size:18px;letter-spacing:.2em;line-height:1.3;color:var(--gold2)}
 .seal small{display:block;font-family:var(--f-mincho);font-size:12px;color:var(--sub);margin-top:4px;letter-spacing:.2em}
+.seal small.notranslate{font-size:11px;letter-spacing:.06em;white-space:nowrap}
 .orgbox h3{font-family:var(--f-mincho);font-size:21px;letter-spacing:.1em}
 .orgbox p{color:#CFC9BB;margin-top:12px}
 .orgbox a{color:var(--gold2);text-underline-offset:4px;font-size:13.5px;display:inline-block;margin-top:14px}
@@ -502,12 +490,12 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
 }
 </style>
 
-<div class="org"><div class="wrap"><span class="org-l"><b><span class="l-ja">主催</span><span class="l-en">Presented by</span></b><span class="l-ja">株式会社サンミュージックプロダクション</span><span class="l-en">Sun Music Production Co., Ltd.</span></span><span class="org-r notranslate" translate="no">OSAKA BAY MAGIC SHOW</span></div></div>
+<div class="org"><div class="wrap"><span class="org-l"><b class="notranslate" translate="no">supported by</b><span class="l-ja">サンミュージック</span><span class="l-en">Sun Music</span></span><span class="org-r notranslate" translate="no">OSAKA BAY MAGIC SHOW</span></div></div>
 <header class="hd">
   <div class="wrap">
     <a class="mark notranslate" translate="no" href="#top" aria-label="MAGICIAN’S NIGHT トップへ">
       <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 2C11 9 3 13 3 20a6 6 0 0 0 10.5 4L11 32h8l-2.5-8A6 6 0 0 0 27 20C27 13 19 9 15 2z" fill="#C9A45C"/></svg>
-      <span><b>MAGICIAN’S NIGHT</b><small><span class="l-ja">Mr.マリック presents</span><span class="l-en">Mr. Maric presents</span></small></span>
+      <span><b>MAGICIAN’S NIGHT</b><small><span class="l-ja">サンミュージック presents</span><span class="l-en">Sun Music presents</span></small></span>
     </a>
     <nav class="nav" aria-label="ページ内メニュー">
       <a href="#starring"><span class="l-ja">出演</span><span class="l-en">Cast</span></a>
@@ -535,7 +523,7 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
       <div class="pc r"><i>Q<br>♦</i>♦</div>
       <div class="pc back"></div>
     </div>
-    <p class="presents"><span><span class="l-ja">Mr.マリック</span><span class="l-en">Mr. Maric</span></span><em class="notranslate" translate="no">presents</em></p>
+    <p class="presents"><span><span class="l-ja">サンミュージック</span><span class="l-en">Sun Music</span></span><em class="notranslate" translate="no">presents</em></p>
     <h1><span class="h1-main notranslate" translate="no"><span>MAGICIAN’S</span> <span>NIGHT</span></span><span class="h1-jp"><span class="l-ja">マジシャンズナイト</span><span class="l-en">A Night of Magic on Osaka Bay</span></span></h1>
     <p class="lead"><span class="l-ja">その手元から、<br class="sp">目が離せない。</span><span class="l-en">You won’t be able to<br class="sp"> take your eyes off his hands.</span></p>
     <div class="hero-cta">
@@ -544,9 +532,8 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
       <small><span class="l-ja">開催日・料金・販売開始を、一般公開より先にメールでお知らせします</span><span class="l-en">Hear about dates, prices and ticket sales before anyone else</span></small>
     </div>
     </div>
-    <div class="faces">
-      <figure class="fc fc-m"><div class="portrait oval"><img src="img/maric.jpg" alt="Mr.マリック" onerror="this.parentNode.classList.add('noimg')"><div class="empty" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M18 96c2-20 15-32 32-32s30 12 32 32" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>写真掲載予定</span></div></div><figcaption><span class="k notranslate" translate="no">PRESENTS</span><b><span class="l-ja">Mr.マリック</span><span class="l-en">Mr. Maric</span></b><span class="live"><span class="l-ja">LIVE出演</span><span class="l-en">LIVE</span></span></figcaption></figure>
-      <figure class="fc fc-t"><div class="portrait oval"><img src="img/takuya.jpg" alt="TAKUYA" onerror="this.parentNode.classList.add('noimg')"><div class="empty" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M18 96c2-20 15-32 32-32s30 12 32 32" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>写真掲載予定</span></div></div><figcaption><span class="k notranslate" translate="no">STARRING</span><b class="notranslate" translate="no">TAKUYA</b><span class="r"><span class="l-ja">Mr.マリックの右腕</span><span class="l-en">Mr. Maric’s right-hand man</span></span><span class="more"><span class="l-ja">ほか 有名プロマジシャン出演</span><span class="l-en">with famous professional magicians</span></span></figcaption></figure>
+    <div class="faces solo">
+      <figure class="fc fc-t"><span class="peek pl notranslate" translate="no" aria-hidden="true">?</span><span class="peek pr notranslate" translate="no" aria-hidden="true">?</span><div class="portrait oval"><img src="img/takuya.jpg" alt="TAKUYA" onerror="this.parentNode.classList.add('noimg')"><div class="empty" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M18 96c2-20 15-32 32-32s30 12 32 32" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>写真掲載予定</span></div></div><figcaption><span class="k notranslate" translate="no">STARRING</span><b class="notranslate" translate="no">TAKUYA</b><span class="r"><span class="l-ja">ミステリーアーティスト</span><span class="l-en">Mystery artist</span></span><span class="more"><span class="l-ja">ほか 有名プロマジシャン出演</span><span class="l-en">with famous professional magicians</span></span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -557,7 +544,6 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
       <div><dt><span class="l-ja">開催日</span><span class="l-en">Dates</span></dt><dd><span class="l-ja">近日発表</span><span class="l-en">Coming soon</span></dd></div>
       <div class="v"><dt><span class="l-ja">会場</span><span class="l-en">Venue</span></dt><dd><span class="l-ja"><span class="nb">グランドプリンスホテル</span><span class="nb">大阪ベイ</span></span><span class="l-en">Grand Prince Hotel Osaka Bay</span></dd></div>
       <div><dt><span class="l-ja">出演</span><span class="l-en">Cast</span></dt><dd>TAKUYA <small><span class="l-ja">ほか</span><span class="l-en">&amp; more</span></small></dd></div>
-      <div><dt><span class="l-ja">LIVE出演</span><span class="l-en">LIVE</span></dt><dd><span class="l-ja">Mr.マリック</span><span class="l-en">Mr. Maric</span></dd></div>
       <div><dt><span class="l-ja">公演</span><span class="l-en">Show</span></dt><dd><span class="l-ja">2部構成 </span><span class="l-en">2 acts </span><small><span class="l-ja">約60分</span><span class="l-en">60 min</span></small></dd></div>
       <a class="btn" href="#notify"><span class="l-ja">先行案内を受け取る</span><span class="l-en">Get early updates</span></a>
     </dl>
@@ -565,7 +551,7 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
 </div>
 
 <!-- STARRING -->
-<section id="starring">
+<section class="alt" id="starring">
   <div class="wrap">
     <div class="head rv"><p class="en notranslate" translate="no">STARRING</p><h2><span class="l-ja">出演</span><span class="l-en">Cast</span></h2><span class="orn" aria-hidden="true">♠</span></div>
     <div class="starring">
@@ -578,7 +564,7 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
               <div class="portrait card-ph"><img src="img/takuya.jpg" alt="TAKUYA" onerror="this.parentNode.classList.add('noimg')"><div class="empty" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M18 96c2-20 15-32 32-32s30 12 32 32" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>写真掲載予定</span></div></div>
               <div class="who">
                 <b class="notranslate" translate="no">TAKUYA</b>
-                <small><span class="l-ja">Mr.マリックの右腕</span><span class="l-en">Mr. Maric’s right-hand man</span></small>
+                <small><span class="l-ja">ミステリーアーティスト</span><span class="l-en">Mystery artist</span></small>
               </div>
               <span class="idx br notranslate" translate="no">T<i>♥</i></span>
             </div>
@@ -587,10 +573,10 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
         <span class="tap"><span class="l-ja">カードをタップしてめくる</span><span class="l-en">Tap the card to flip it</span></span>
       </div>
       <div class="prof rv">
-        <p class="role"><span class="l-ja">Mr.マリックの右腕</span><span class="l-en">Mr. Maric’s right-hand man</span></p>
+        <p class="role"><span class="l-ja">ミステリーアーティスト</span><span class="l-en">Mystery artist</span></p>
         <h3 class="notranslate" translate="no">TAKUYA<span><span class="l-ja">タクヤ</span><span class="l-en">Takuya</span></span></h3>
         <div class="body">
-          <p><span class="l-ja">「超魔術」のMr.マリックに弟子入りし、師のそばで技を磨いてきた右腕。「2代目Mr.マリック」を期待される、ミステリーアーティストです。</span><span class="l-en">Apprenticed to Mr. Maric, the legend of “Cho-Majutsu” (super magic), he has honed his craft at his master’s side. A mystery artist tipped to become “the second Mr. Maric.”</span></p>
+          <p><span class="l-ja">Mr.マリックの弟子として、師のそばで技を磨いてきたミステリーアーティストです。</span><span class="l-en">A mystery artist who trained as a disciple of Mr. Maric, honing his craft at his master’s side.</span></p>
           <p><span class="l-ja">MAGICIAN’S NIGHT では、トランプやコインを使ったテーブルマジックを中心に、客席のすぐ前で不思議を起こします。その手元は、会場の大型LEDビジョンにも映し出されます。</span><span class="l-en">At MAGICIAN’S NIGHT he performs table magic with cards and coins right in front of the audience — and his hands are shown live on the venue’s giant LED screen.</span></p>
         </div>
         <ul class="chips"><li><span class="l-ja">テーブルマジック</span><span class="l-en">Table magic</span></li><li><span class="l-ja">クロースアップ</span><span class="l-en">Close-up</span></li><li><span class="l-ja">2部構成のステージ</span><span class="l-en">Two-act show</span></li></ul>
@@ -604,20 +590,6 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
         <p><span class="l-ja">TAKUYAとともにステージに立つマジシャンは、決まり次第このページと先行案内でお知らせします。</span><span class="l-en">The magicians joining TAKUYA on stage will be announced here and by email as soon as they are confirmed.</span></p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- LINEAGE -->
-<section class="alt" id="lineage">
-  <div class="wrap">
-    <div class="head rv"><p class="en notranslate" translate="no">PRESENTED BY</p><h2><span class="l-ja">Mr.マリック presents</span><span class="l-en">Mr. Maric presents</span></h2><span class="orn" aria-hidden="true">♦</span>
-      <p class="sub"><span class="l-ja">「ハンドパワー」の一言で日本中を驚かせた「超魔術」のMr.マリックが、LIVE出演。その系譜を受け継ぐ右腕TAKUYAと有名プロマジシャンたちが、大阪ベイエリアのホテルで一夜のステージを開きます。</span><span class="l-en">Mr. Maric — whose “Hand Power” and “Cho-Majutsu” amazed all of Japan — appears LIVE. Together with his right-hand man TAKUYA and famous professional magicians, he brings one special night of magic to a hotel on Osaka Bay.</span></p></div>
-    <div class="lineage">
-      <div class="ln rv"><div class="dot"><div class="portrait circ"><img src="img/maric.jpg" alt="Mr.マリック" onerror="this.parentNode.classList.add('noimg')"><div class="empty" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M18 96c2-20 15-32 32-32s30 12 32 32" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>写真掲載予定</span></div></div></div><p class="k notranslate" translate="no">MASTER</p><h3><span class="l-ja">Mr.マリック</span><span class="l-en">Mr. Maric</span></h3><p><span class="l-ja">「超魔術」で一世を風靡したマジシャン。本公演に名を冠し、LIVE出演します。</span><span class="l-en">The magician who took Japan by storm with “Cho-Majutsu.” He presents this show and appears LIVE.</span></p></div>
-      <div class="ln rv"><div class="dot"><div class="portrait circ"><img src="img/takuya.jpg" alt="TAKUYA" onerror="this.parentNode.classList.add('noimg')"><div class="empty" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M18 96c2-20 15-32 32-32s30 12 32 32" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>写真掲載予定</span></div></div></div><p class="k notranslate" translate="no">RIGHT HAND</p><h3>TAKUYA</h3><p><span class="l-ja">「2代目Mr.マリック」を期待される弟子。本公演の主役です。</span><span class="l-en">The apprentice tipped to become “the second Mr. Maric” — and the star of the show.</span></p></div>
-      <div class="ln now rv"><div class="dot" aria-hidden="true">♠</div><p class="k notranslate" translate="no">TONIGHT</p><h3>MAGICIAN’S NIGHT</h3><p><span class="l-ja">グランドプリンスホテル大阪ベイ地下1階、B.B.S.で。</span><span class="l-en">At B.B.S., B1F of Grand Prince Hotel Osaka Bay.</span></p></div>
-    </div>
-    <p class="disclaimer rv"><span class="l-ja">※ Mr.マリックのLIVE出演の内容・時間帯は、販売開始時にご案内します。</span><span class="l-en">* Details and timing of Mr. Maric’s LIVE appearance will be announced when tickets go on sale.</span></p>
   </div>
 </section>
 
@@ -736,12 +708,12 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
 <!-- ORGANIZER -->
 <section class="alt" style="padding-block:90px">
   <div class="wrap">
-    <div class="head rv"><p class="en notranslate" translate="no">ORGANIZER</p><h2><span class="l-ja">主催</span><span class="l-en">Presented by</span></h2></div>
+    <div class="head rv"><p class="en notranslate" translate="no">SUPPORTED BY</p><h2><span class="l-ja">サンミュージック</span><span class="l-en">Sun Music</span></h2></div>
     <div class="orgbox rv">
-      <div class="seal" aria-hidden="true"><div><b class="notranslate" translate="no">SUN<br>MUSIC</b><small><span class="l-ja">主催</span><span class="l-en">Presented by</span></small></div></div>
+      <div class="seal" aria-hidden="true"><div><b class="notranslate" translate="no">SUN<br>MUSIC</b><small class="notranslate" translate="no">supported by</small></div></div>
       <div>
         <h3><span class="l-ja">株式会社サンミュージックプロダクション</span><span class="l-en">Sun Music Production Co., Ltd.</span></h3>
-        <p><span class="l-ja">1968年創業の芸能プロダクション。MAGICIAN’S NIGHT はサンミュージックが主催し、大阪ベイエリアのホテルでお届けするマジック公演です。</span><span class="l-en">A Japanese talent agency founded in 1968. MAGICIAN’S NIGHT is a magic show presented by Sun Music at a hotel on Osaka Bay.</span></p>
+        <p><span class="l-ja">1968年創業の芸能プロダクション。MAGICIAN’S NIGHT は、サンミュージックが大阪ベイエリアのホテルでお届けするマジック公演です。</span><span class="l-en">A Japanese talent agency founded in 1968. MAGICIAN’S NIGHT is a magic show brought to you by Sun Music at a hotel on Osaka Bay.</span></p>
         <a href="https://www.sunmusic-gp.co.jp/" target="_blank" rel="noopener"><span class="l-ja">サンミュージック公式サイト ↗</span><span class="l-en">Sun Music official site ↗</span></a>
       </div>
     </div>
@@ -769,7 +741,6 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
   <div class="wrap">
     <div class="head rv"><p class="en notranslate" translate="no">FAQ</p><h2><span class="l-ja">よくあるご質問</span><span class="l-en">FAQ</span></h2><span class="orn" aria-hidden="true">♥</span></div>
     <div class="faq-list">
-      <details><summary><span class="l-ja">Mr.マリックさんは出演しますか？</span><span class="l-en">Will Mr. Maric appear?</span></summary><p><span class="l-ja">はい、Mr.マリックがLIVE出演します。出演の内容・時間帯は、販売開始時にご案内します。</span><span class="l-en">Yes, Mr. Maric will appear LIVE. Details and timing will be announced when tickets go on sale.</span></p></details>
       <details><summary><span class="l-ja">TAKUYAさん以外にも出演者はいますか？</span><span class="l-en">Are there other performers besides TAKUYA?</span></summary><p><span class="l-ja">TAKUYAのほか、有名プロマジシャンの出演を予定しています。出演者は決まり次第、このページと先行案内でお知らせします。</span><span class="l-en">Yes, famous professional magicians will also perform. They will be announced here and by email once confirmed.</span></p></details>
       <details><summary><span class="l-ja">開催日・開演時刻はいつ決まりますか？</span><span class="l-en">When will the dates and times be announced?</span></summary><p><span class="l-ja">開催日と開演時刻は、チケット販売の開始にあわせて発表します。先行案内にご登録いただくと、一般公開より先にお知らせします。</span><span class="l-en">Dates and show times will be announced when tickets go on sale. Subscribers to our updates will hear first.</span></p></details>
       <details><summary><span class="l-ja">第1部と第2部は別々に買うのですか？</span><span class="l-en">Do I need separate tickets for Act I and Act II?</span></summary><p><span class="l-ja">いいえ。1枚のチケットで、同じお席のまま第1部・第2部の両方をご覧いただけます。</span><span class="l-en">No. One ticket covers both acts, from the same seat.</span></p></details>
@@ -823,7 +794,7 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
       <p><span class="l-ja">一緒に行きたい方に、このページを送る</span><span class="l-en">Send this page to someone you’d like to go with</span></p>
       <div>
         <a class="sh line" id="sh-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Faueyamauc-alt.github.io%2Fmagicians-night%2F" target="_blank" rel="noopener">LINE</a>
-        <a class="sh" id="sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Faueyamauc-alt.github.io%2Fmagicians-night%2F&amp;text=Mr.%E3%83%9E%E3%83%AA%E3%83%83%E3%82%AF%20presents%20MAGICIAN%E2%80%99S%20NIGHT" target="_blank" rel="noopener">X</a>
+        <a class="sh" id="sh-x" href="https://x.com/intent/post?url=https%3A%2F%2Faueyamauc-alt.github.io%2Fmagicians-night%2F&amp;text=%E3%82%B5%E3%83%B3%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF%20presents%20MAGICIAN%E2%80%99S%20NIGHT" target="_blank" rel="noopener">X</a>
         <button class="sh" type="button" id="sh-copy"><span class="l-ja">リンクをコピー</span><span class="l-en">Copy link</span></button>
       </div>
     </div>
@@ -838,12 +809,11 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
     <div class="ft">
       <a class="mark notranslate" translate="no" href="#top" aria-label="トップへ">
         <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 2C11 9 3 13 3 20a6 6 0 0 0 10.5 4L11 32h8l-2.5-8A6 6 0 0 0 27 20C27 13 19 9 15 2z" fill="#C9A45C"/></svg>
-        <span><b>MAGICIAN’S NIGHT</b><small><span class="l-ja">Mr.マリック presents</span><span class="l-en">Mr. Maric presents</span></small></span>
+        <span><b>MAGICIAN’S NIGHT</b><small><span class="l-ja">サンミュージック presents</span><span class="l-en">Sun Music presents</span></small></span>
       </a>
       <dl>
-        <dt><span class="l-ja">主催</span><span class="l-en">Presented by</span></dt><dd class="big"><span class="l-ja">株式会社サンミュージックプロダクション</span><span class="l-en">Sun Music Production Co., Ltd.</span></dd>
+        <dt class="notranslate" translate="no">supported by</dt><dd class="big"><span class="l-ja">サンミュージック</span><span class="l-en">Sun Music</span></dd>
         <dt><span class="l-ja">出演</span><span class="l-en">Cast</span></dt><dd><span class="l-ja">TAKUYA ほか 有名プロマジシャン</span><span class="l-en">TAKUYA &amp; famous professional magicians</span></dd>
-        <dt><span class="l-ja">LIVE出演</span><span class="l-en">LIVE</span></dt><dd><span class="l-ja">Mr.マリック</span><span class="l-en">Mr. Maric</span></dd>
         <dt><span class="l-ja">会場</span><span class="l-en">Venue</span></dt><dd><span class="l-ja">グランドプリンスホテル大阪ベイ B.B.S. Event Dining</span><span class="l-en">Grand Prince Hotel Osaka Bay, B.B.S. Event Dining</span></dd>
       </dl>
     </div>
