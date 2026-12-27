@@ -27,7 +27,7 @@
 <meta name="description" content="サンミュージック presents MAGICIAN’S NIGHT。トランプやコインのテーブルマジックを、約300インチの大画面で手元までお見せする2部構成のマジック公演。会場はグランドプリンスホテル大阪ベイ B.B.S.。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Kaisei+Tokumin:wght@700;800&family=Abril+Fatface&family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 /* A night at the magic theatre: velvet black, stage gold, a playing-card red. No performer is shown or named anywhere: the cards, the table and the screen carry the page. */
 :root{
@@ -202,27 +202,56 @@ section{padding-block:110px;position:relative}
 .head .sub{color:var(--sub);margin-top:24px;max-width:46em}
 @media (max-width:640px){section{padding-block:76px}}
 
-/* ---------- the four aces: what happens at the table ---------- */
-.aces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:60px}
-.ace{display:block;position:relative;width:100%;aspect-ratio:5/7;padding:0;border:0;border-radius:14px;background:linear-gradient(155deg,#FFFDF6,#EFE7D4);color:#17130F;font:inherit;cursor:pointer;box-shadow:0 22px 50px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.7,.1,1)}
-.aces>div:nth-child(odd) .ace{transform:rotate(-1.4deg)}.aces>div:nth-child(even) .ace{transform:rotate(1.2deg)}
-.aces>div .ace:hover{transform:translateY(-10px)}
-.ace svg{position:absolute;left:17%;right:17%;top:9%;width:66%;height:82%;border-radius:6px;box-shadow:0 0 0 1px #C9A45C,0 0 0 4px #FBF6EA,0 0 0 5px #C9A45C}
-.ace>i{position:absolute;left:4.5%;top:3.5%;width:10%;font:700 clamp(17px,1.9vw,24px)/1 var(--f-deco);text-align:center;font-style:normal}
-.ace>i u{display:block;text-decoration:none;font-size:.86em;margin-top:2px}
-.ace>i+i{left:auto;top:auto;right:4.5%;bottom:3.5%;transform:rotate(180deg)}
-.ace.r>i{color:var(--red)}
-.ace g,.ace ellipse,.ace rect{transform-box:fill-box;transform-origin:50% 50%}
-.ace g.m{transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .5s}
-.aces h3{font-family:var(--f-mincho);font-size:21px;font-weight:600;letter-spacing:.08em;margin-top:26px;color:var(--gold2)}
-.aces p{font-size:14.5px;line-height:1.9;color:#D8D2C4;margin-top:8px}
-.ace .s2{transform:scaleX(0)}.ace.go .s1{transform:scaleX(0)}.ace .s1{transition-delay:.3s}.ace.go .s1,.ace .s2{transition:transform .3s ease-in}.ace.go .s2{transform:none;transition:transform .35s .3s ease-out}
-.ace .s1{transition:transform .35s .3s ease-out}
-.ace.go .k1{transform:translate(-47px,-34px) rotate(-14deg)}.ace.go .k3{transform:translate(47px,-34px) rotate(14deg)}.ace.go .k2{transform:translateY(30px)}
-.ace.go .ring{transform:translateY(-62px) rotate(-16deg)}.ace .shd{transition:transform .7s,opacity .7s}.ace.go .shd{transform:scale(.55);opacity:.5}
-.ace .spk{opacity:0;transition:opacity .5s .25s}.ace.go .spk{opacity:1}
-.ace .pl,.ace .pr{transition:transform .8s cubic-bezier(.6,0,.2,1)}.ace .pl{transform-origin:0 50%}.ace .pr{transform-origin:100% 50%}.ace.go .pl,.ace.go .pr{transform:scaleX(.14)}
-@media (max-width:900px){.aces{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px;max-width:620px;margin-inline:auto}.aces h3{font-size:18px;margin-top:18px}.aces p{font-size:13.5px;line-height:1.8;letter-spacing:.02em}}
+/* ---------- the playbill: one printed sheet instead of feature tiles. All sizes are in cqw so every line is set to the measure. ---------- */
+.wall{background:radial-gradient(ellipse 70% 60% at 50% 34%,#3a2a22,#1a1212 58%,#0d0a0c)}
+.wall .wrap{max-width:1000px}
+.bw{position:relative;transform:rotate(-.6deg)}.bw::before{content:"";position:absolute;inset:14px 10px 10px;box-shadow:0 22px 44px 8px rgba(0,0,0,.65)}
+.bill{container-type:inline-size;position:relative;isolation:isolate;padding:clamp(26px,5vw,58px) clamp(18px,5vw,62px) clamp(30px,5vw,54px);color:#1B1512;background:url(img/paper.jpg) 0 0/640px;font-family:"Kaisei Tokumin","Shippori Mincho","Hiragino Mincho ProN",serif;letter-spacing:0;line-height:1.1;
+ clip-path:polygon(0 .3%,7% 0,18% .25%,31% .05%,44% .3%,58% 0,71% .2%,86% .05%,100% .35%,99.7% 12%,100% 26%,99.6% 41%,100% 57%,99.7% 73%,100% 88%,99.6% 100%,84% 99.75%,69% 100%,52% 99.8%,37% 100%,21% 99.7%,9% 100%,.2% 99.7%,.4% 86%,0 71%,.4% 55%,0 39%,.3% 22%)}
+.bill::before{content:"";position:absolute;inset:0;z-index:-1;background:
+ linear-gradient(90deg,transparent calc(50% - 9px),rgba(90,60,30,.16) 50%,rgba(255,250,235,.55) calc(50% + 1px),transparent calc(50% + 12px)),
+ linear-gradient(180deg,transparent calc(33% - 9px),rgba(90,60,30,.15) 33%,rgba(255,250,235,.5) calc(33% + 1px),transparent calc(33% + 12px)),
+ linear-gradient(180deg,transparent calc(66% - 9px),rgba(90,60,30,.15) 66%,rgba(255,250,235,.5) calc(66% + 1px),transparent calc(66% + 12px)),
+ radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(96,62,28,.3))}
+.bill::after{content:"";position:absolute;inset:0;background:url(img/worn.png) 0 0/640px;pointer-events:none}
+.bill>*{margin:0}
+.bill .set>.l-ja,.bill .set>.l-en{display:contents}
+.bill .set{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}
+.bill .top{font-size:max(12px,2.5cqw);font-weight:700;padding-bottom:1.6cqw}
+.bill h2{font-size:10.95cqw;font-weight:800;line-height:1.16;white-space:nowrap;border-block:.55cqw solid;padding:1.4cqw 0 1.8cqw;position:relative}
+.bill h2::after{content:"";position:absolute;left:0;right:0;bottom:-1.35cqw;border-bottom:1px solid}
+.bill .sub1{font-size:max(12.5px,3.3cqw);font-weight:700;padding:3.4cqw 0 2.6cqw}
+.bill .ex{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4cqw;border-top:1px solid;padding:4cqw 0;font-size:5.9cqw;font-weight:800;line-height:1.42;white-space:nowrap}
+.bill .ex span:first-child{text-align:right}
+.bill .ex svg{display:block;width:max(86px,18cqw);height:auto;transform:rotate(2.5deg)}
+.bill .bd{background:#1B1512;color:#EFE4CB;font-size:5.4cqw;font-weight:800;padding:1.5cqw 2.4cqw 1.8cqw}
+.bill .bd small{font-size:.62em;font-weight:700}
+.bill .w1{font-size:24.4cqw;font-weight:800;line-height:1.08;white-space:nowrap;margin-top:1.4cqw}
+.bill .w2{display:flex;justify-content:space-between;align-items:center;white-space:nowrap;margin-top:-.6cqw}
+.bill .w2 b{font-size:17cqw;font-weight:800;color:#A31D2C;line-height:1.1}
+.bill .w2>span{font-size:6.2cqw;font-weight:800;line-height:1.32}
+.bill .w3{font-size:19.5cqw;font-weight:800;line-height:1.14;white-space:nowrap;margin-top:1.4cqw;color:#A31D2C}
+.bill .pr{position:relative;z-index:1;font-family:var(--f-mincho);font-weight:500;font-size:clamp(15.5px,2.25cqw,19px);line-height:1.95;letter-spacing:.02em;margin:2.6cqw auto 4.4cqw;max-width:36em;text-align:justify}
+.bill .iv{font-size:max(14px,3.3cqw);font-weight:700;display:flex;align-items:center;gap:3cqw;padding-bottom:4.4cqw;white-space:nowrap}
+.bill .iv::before,.bill .iv::after{content:"";flex:1;height:5px;border-block:1px solid}
+.bill .ps{border-top:.55cqw solid;padding-top:3cqw;display:flex;flex-wrap:wrap;gap:2cqw 4cqw;align-items:center;justify-content:space-between;font-size:max(17px,2.95cqw);font-weight:800;line-height:1.5}
+.bill .ps button{position:relative;z-index:1;font:800 max(14px,2.05cqw)/1.3 "Kaisei Tokumin",serif;color:#EFE4CB;background:#A31D2C;border:0;border-radius:0;padding:14px 20px;min-height:48px;cursor:pointer}
+.bill .ps button:hover{background:#1B1512}
+.bill .cf{font-family:var(--f-mincho);font-weight:500;font-size:13px;margin-top:3cqw;color:#4a3d33;line-height:1.6}
+.bill .ps,.bill .iv,.bill .sub1,.bill .bd small,.bill .cf{position:relative;z-index:1}
+.bill .aft,.bill .ex .aft,.bill.sw .ex .bef{display:none}.bill.sw .ex .aft{display:inline}.bill.sw .ex svg.aft{display:block}
+.bill.now .ex svg{animation:tw .5s ease-out}@keyframes tw{from{transform:rotate(2.5deg) scaleX(0)}}
+html[lang="en"] .bill{font-family:"Abril Fatface","Playfair Display",Georgia,serif}
+html[lang="en"] .bill h2{font-size:9.7cqw;font-weight:400}
+html[lang="en"] .bill :is(.top,.sub1,.ex,.bd,.bd small,.w1,.w2 b,.w2>span,.w3,.iv,.ps){font-weight:400}
+html[lang="en"] .bill .top{font-size:max(11.5px,2.3cqw)}html[lang="en"] .bill .sub1{font-size:max(11.5px,2.9cqw)}
+html[lang="en"] .bill .ex{font-size:5.6cqw;line-height:1.25}
+html[lang="en"] .bill .w1{font-size:29cqw;line-height:1.02}
+html[lang="en"] .bill .w2 b{font-size:16.2cqw}html[lang="en"] .bill .w2>span{font-size:6cqw;line-height:1.15}
+html[lang="en"] .bill .w3{font-size:14.4cqw}
+html[lang="en"] .bill .pr{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(17.5px,2.6cqw,22px);line-height:1.5;text-align:left}
+html[lang="en"] .bill .ps button{font:400 max(14px,2.2cqw)/1.3 "Abril Fatface",serif}
+.tack{position:absolute;z-index:3;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF0BF,#C39A48 45%,#5f431a);box-shadow:2px 4px 5px rgba(0,0,0,.45)}
 
 /* ---------- the 300-inch screen: the same card, small on the table and huge above it ---------- */
 .scr{background:#5B0F1B;overflow:hidden}
@@ -253,16 +282,6 @@ section{padding-block:110px;position:relative}
 @media (max-width:900px){.scr .wrap{grid-template-columns:minmax(0,1fr);gap:34px}.led{margin:0 -4px}.scr .txt{order:-1}}
 @media (max-width:560px){.lb{font-size:12px}.lb.a{left:72%;bottom:2%}.lb.b{bottom:2%;width:27%}}
 .fine2{font-size:12.5px;color:var(--sub);margin-top:30px;text-align:center}
-
-/* ---------- show ---------- */
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:64px}
-.act{position:relative;background:var(--card);border:1px solid var(--rule);padding:44px 40px 40px;overflow:hidden;min-width:0}
-.act::before{content:attr(data-n);position:absolute;right:18px;top:-24px;font-family:var(--f-deco);font-weight:700;font-size:150px;line-height:1;color:rgba(201,164,92,.07)}
-.act .k{font-family:var(--f-deco);font-size:13px;letter-spacing:.4em;color:var(--gold)}
-.act h3{font-family:var(--f-mincho);font-size:24px;letter-spacing:.14em;margin-top:6px}
-.act .min{font-family:var(--f-roman);font-size:15px;color:var(--gold2);margin-left:10px;letter-spacing:.1em}
-.act p{color:#CFC9BB;margin-top:14px;font-size:14.5px}
-@media (max-width:860px){.acts{grid-template-columns:1fr}.act{padding:36px 24px 30px}}
 
 /* ---------- try a trick ---------- */
 .trick{margin:64px auto 0;max-width:900px;background:radial-gradient(ellipse at 50% 0%,#1E3A2A 0%,#102018 70%);border:1px solid var(--rule);border-radius:20px;padding:44px 32px 40px;text-align:center;box-shadow:inset 0 0 80px rgba(0,0,0,.5)}
@@ -460,7 +479,6 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
       <span><b>MAGICIAN’S NIGHT</b><small><span class="l-ja">サンミュージック presents</span><span class="l-en">Sun Music presents</span></small></span>
     </a>
     <nav class="nav" aria-label="ページ内メニュー">
-      <a href="#magic"><span class="l-ja">見どころ</span><span class="l-en">Highlights</span></a>
       <a href="#show"><span class="l-ja">公演内容</span><span class="l-en">The Show</span></a>
       <a href="#plans"><span class="l-ja">チケット</span><span class="l-en">Ticket</span></a>
       <a href="#venue"><span class="l-ja">会場</span><span class="l-en">Venue</span></a>
@@ -520,39 +538,30 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
   </div>
 </div>
 
-<!-- MAGIC -->
-<section class="alt" id="magic">
+<!-- SHOW -->
+<section class="wall" id="show">
   <div class="wrap">
-    <div class="head rv"><p class="en notranslate" translate="no">THE MAGIC</p><h2><span class="l-ja">目の前で起こること</span><span class="l-en">What happens up close</span></h2><span class="orn" aria-hidden="true">♠</span>
-      <p class="sub"><span class="l-ja">身近なものが、すぐそばで姿を変える。4枚のカードに触れて、少しだけお試しください。</span><span class="l-en">Everyday things change right beside you. Tap the four cards for a small taste.</span></p></div>
-    <div class="aces" id="aces">
-      <div class="rv">
-        <button class="ace  notranslate" translate="no" type="button" aria-label="トランプ / Cards"><i>A<u>♠&#xFE0E;</u></i><svg viewBox="0 0 200 348" aria-hidden="true"><rect width="200" height="348" fill="#134430"/><ellipse cx="100" cy="180" rx="130" ry="170" fill="url(#lt)"/><g transform="translate(56 206) rotate(-20)"><g class=""><rect x="-49" y="-69" width="98" height="138" rx="8" fill="url(#bk)" stroke="#F6EFDF" stroke-width="6"/></g></g><g transform="translate(144 206) rotate(20)"><g class=""><rect x="-49" y="-69" width="98" height="138" rx="8" fill="url(#bk)" stroke="#F6EFDF" stroke-width="6"/></g></g><g transform="translate(100 176) rotate(0)"><g class="m s1"><rect x="-49" y="-69" width="98" height="138" rx="8" fill="url(#pp)"/><text x="-39" y="-42" font-family="Cinzel,serif" font-weight="700" font-size="24" fill="#B3263A">Q</text><use href="#ht" x="-38" y="-38" width="16" height="18.1" fill="#B3263A"/><use href="#ht" x="-27" y="-30" width="54" height="61.2" fill="#B3263A"/></g></g><g transform="translate(100 176) rotate(0)"><g class="m s2"><rect x="-49" y="-69" width="98" height="138" rx="8" fill="url(#pp)"/><text x="-39" y="-42" font-family="Cinzel,serif" font-weight="700" font-size="24" fill="#17130F">A</text><use href="#sp" x="-38" y="-38" width="16" height="18.1" fill="#17130F"/><use href="#sp" x="-27" y="-30" width="54" height="61.2" fill="#17130F"/></g></g></svg><i>A<u>♠&#xFE0E;</u></i></button>
-        <h3><span class="l-ja">トランプ</span><span class="l-en">Cards</span></h3>
-        <p><span class="l-ja">混ぜて、伏せて、確かめたはずの1枚。それが、いつの間にか別の顔になっています。</span><span class="l-en">You shuffled it, you checked it, it’s face down. And somehow it has become another card.</span></p>
+    <div class="bw rv"><i class="tack" style="left:1.6%;top:9px"></i><i class="tack" style="right:1.6%;top:11px"></i>
+    <article class="bill" id="bill">
+      <p class="top set"><span class="l-ja"><span>サンミュージック presents</span></span><span class="l-en"><span>Sun Music presents</span></span><span class="notranslate" translate="no">MAGICIAN’S NIGHT</span></p>
+      <h2><span class="l-ja">目の前で起こること</span><span class="l-en">Right before your eyes</span></h2>
+      <p class="sub1 set"><span class="l-ja"><span>全二部</span></span><span class="l-en"><span>Two acts</span></span><span class="l-ja"><span>約六十分</span></span><span class="l-en"><span>about sixty minutes</span></span><span class="l-ja"><span>お席は、はじめから終わりまで同じ</span></span><span class="l-en"><span>one seat for both</span></span></p>
+      <div class="ex" id="bcard">
+        <span><span class="bef"><span class="l-ja">まず、この<br>カードを</span><span class="l-en">First,<br>remember</span></span><span class="aft"><span class="l-ja">覚えたのは<br>本当に</span><span class="l-en">Are you<br>quite sure</span></span></span>
+        <svg class="bef" viewBox="0 0 100 140" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="137" rx="6" fill="#F6EEDB" stroke="#1B1512" stroke-width="2"/><text x="5.5" y="17" font-family="Abril Fatface,Georgia,serif" font-size="17" fill="#A31D2C">7</text><use href="#ht" x="5.5" y="20.9" width="9" height="10.2" fill="#A31D2C"/><g transform="rotate(180 50 70)"><text x="5.5" y="17" font-family="Abril Fatface,Georgia,serif" font-size="17" fill="#A31D2C">7</text><use href="#ht" x="5.5" y="20.9" width="9" height="10.2" fill="#A31D2C"/></g><use href="#ht" x="23.5" y="21.2" width="19" height="21.5" fill="#A31D2C"/><use href="#ht" x="57.5" y="21.2" width="19" height="21.5" fill="#A31D2C"/><use href="#ht" x="23.5" y="59.2" width="19" height="21.5" fill="#A31D2C"/><use href="#ht" x="57.5" y="59.2" width="19" height="21.5" fill="#A31D2C"/><use href="#ht" x="23.5" y="97.2" width="19" height="21.5" fill="#A31D2C" transform="rotate(180 33 108)"/><use href="#ht" x="57.5" y="97.2" width="19" height="21.5" fill="#A31D2C" transform="rotate(180 67 108)"/><use href="#ht" x="40.5" y="40.2" width="19" height="21.5" fill="#A31D2C"/></svg><svg class="aft" viewBox="0 0 100 140" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="137" rx="6" fill="#F6EEDB" stroke="#1B1512" stroke-width="2"/><text x="5.5" y="17" font-family="Abril Fatface,Georgia,serif" font-size="17" fill="#1B1512">4</text><use href="#cl" x="5.5" y="20.9" width="9" height="10.2" fill="#1B1512"/><g transform="rotate(180 50 70)"><text x="5.5" y="17" font-family="Abril Fatface,Georgia,serif" font-size="17" fill="#1B1512">4</text><use href="#cl" x="5.5" y="20.9" width="9" height="10.2" fill="#1B1512"/></g><use href="#cl" x="23.5" y="21.2" width="19" height="21.5" fill="#1B1512"/><use href="#cl" x="57.5" y="21.2" width="19" height="21.5" fill="#1B1512"/><use href="#cl" x="23.5" y="97.2" width="19" height="21.5" fill="#1B1512" transform="rotate(180 33 108)"/><use href="#cl" x="57.5" y="97.2" width="19" height="21.5" fill="#1B1512" transform="rotate(180 67 108)"/></svg>
+        <span><span class="bef"><span class="l-ja">覚えて<br>ください。</span><span class="l-en">this<br>card.</span></span><span class="aft"><span class="l-ja">このカード<br>でしたか。</span><span class="l-en">it was<br>this one?</span></span></span>
       </div>
-      <div class="rv">
-        <button class="ace r notranslate" translate="no" type="button" aria-label="コイン / Coins"><i>A<u>♥&#xFE0E;</u></i><svg viewBox="0 0 200 348" aria-hidden="true"><rect width="200" height="348" fill="#7a1527"/><ellipse cx="100" cy="180" rx="130" ry="170" fill="url(#lt)"/><ellipse cx="100" cy="258" rx="74" ry="13" fill="#3d0610" opacity=".6"/><g class="m k1"><ellipse cx="100" cy="186" rx="41" ry="41" fill="#6d4a17"/><circle cx="100" cy="181" r="41" fill="url(#gd)"/><circle cx="100" cy="181" r="32.5" fill="none" stroke="#7d5a22" stroke-width="2.2"/><circle cx="100" cy="181" r="37" fill="none" stroke="#FFF1C4" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="1.5 3"/><use href="#sp" x="83" y="162" width="34" height="38.5" fill="#7d5a22"/><use href="#sp" x="82" y="160.6" width="34" height="38.5" fill="#FBE4A6"/></g><g class="m k3"><ellipse cx="100" cy="186" rx="41" ry="41" fill="#6d4a17"/><circle cx="100" cy="181" r="41" fill="url(#gd)"/><circle cx="100" cy="181" r="32.5" fill="none" stroke="#7d5a22" stroke-width="2.2"/><circle cx="100" cy="181" r="37" fill="none" stroke="#FFF1C4" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="1.5 3"/><use href="#sp" x="83" y="162" width="34" height="38.5" fill="#7d5a22"/><use href="#sp" x="82" y="160.6" width="34" height="38.5" fill="#FBE4A6"/></g><g class="m k2"><ellipse cx="100" cy="186" rx="41" ry="41" fill="#6d4a17"/><circle cx="100" cy="181" r="41" fill="url(#gd)"/><circle cx="100" cy="181" r="32.5" fill="none" stroke="#7d5a22" stroke-width="2.2"/><circle cx="100" cy="181" r="37" fill="none" stroke="#FFF1C4" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="1.5 3"/><use href="#sp" x="83" y="162" width="34" height="38.5" fill="#7d5a22"/><use href="#sp" x="82" y="160.6" width="34" height="38.5" fill="#FBE4A6"/></g></svg><i>A<u>♥&#xFE0E;</u></i></button>
-        <h3><span class="l-ja">コイン</span><span class="l-en">Coins</span></h3>
-        <p><span class="l-ja">消えて、増えて、思わぬところから出てくる。手のひらの上のことなのに、追いつけません。</span><span class="l-en">They vanish, multiply and turn up where they shouldn’t — all in the palm of a hand.</span></p>
-      </div>
-      <div class="rv">
-        <button class="ace r notranslate" translate="no" type="button" aria-label="お客様の持ち物 / Your belongings"><i>A<u>♦&#xFE0E;</u></i><svg viewBox="0 0 200 348" aria-hidden="true"><rect width="200" height="348" fill="#232a5e"/><ellipse cx="100" cy="160" rx="130" ry="170" fill="url(#lt)"/><path d="M-6 262Q46 226 100 236T206 252V348H-6Z" fill="#E8E2F2"/><path d="M-6 262Q46 226 100 236L60 348H-6ZM128 238L206 252V300Q160 268 128 238Z" fill="#B9B4D6"/><path d="M100 236Q108 292 84 348M128 238Q152 290 186 348" fill="none" stroke="#9791c0" stroke-width="3"/><ellipse class="shd" cx="102" cy="258" rx="40" ry="9" fill="#454a86" opacity=".75"/>
-<g class="m ring"><ellipse cx="102" cy="222" rx="31" ry="34" fill="none" stroke="#8A6225" stroke-width="11"/><ellipse cx="102" cy="222" rx="31" ry="34" fill="none" stroke="url(#gd)" stroke-width="8"/><path d="M80 174 91 161H113L124 174 102 199Z" fill="#DDF3FF"/><path d="M80 174H124L102 199ZM91 161 102 174 113 161" fill="#8FC7EA" fill-opacity=".7" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>
-<g class="spk" stroke="#FFF1C4" stroke-width="3" stroke-linecap="round"><path d="M100 66V48M62 82 49 69M138 82 151 69M46 122H29M154 122H171"/></g></svg><i>A<u>♦&#xFE0E;</u></i></button>
-        <h3><span class="l-ja">お客様の持ち物</span><span class="l-en">Your belongings</span></h3>
-        <p><span class="l-ja">不思議は、ステージの小道具だけで起こるわけではありません。客席に参加していただく場面もあります。</span><span class="l-en">The magic isn’t limited to stage props. Some guests may be invited to take part.</span></p>
-      </div>
-      <div class="rv">
-        <button class="ace  notranslate" translate="no" type="button" aria-label="映像と照明 / Light and screen"><i>A<u>♣&#xFE0E;</u></i><svg viewBox="0 0 200 348" aria-hidden="true"><rect width="200" height="348" fill="#0d0d1a"/><g class="spk"><path d="M40 0H58L128 236H18Z" fill="#FFF1C4" fill-opacity=".2"/><path d="M142 0H160L182 236H72Z" fill="#FFF1C4" fill-opacity=".2"/></g><path d="M34 0H64V16L56 26H42L34 16ZM136 0H166V16L158 26H144L136 16Z" fill="#3a3a4c"/>
-<path d="M0 92 22 104V222L0 238ZM200 92 178 104V222L200 238Z" fill="#8a1c2f"/><rect x="28" y="98" width="144" height="122" fill="#F6C660"/><ellipse cx="100" cy="159" rx="72" ry="61" fill="#FFF6DD"/><use href="#cl" x="71" y="124" width="58" height="65.7" fill="#8A6225"/>
-<rect class="pl" x="28" y="98" width="72" height="122" fill="url(#cu)"/><rect class="pr" x="100" y="98" width="72" height="122" fill="url(#cu)"/><rect x="24" y="94" width="152" height="130" fill="none" stroke="#05050c" stroke-width="7"/>
-<path d="M0 238 26 226H174L200 238V270H0Z" fill="#3b2230"/><path d="M0 238 26 226H174L200 238Z" fill="#7a4a3c"/><g fill="#1b1b2c"><path d="M8 348V306Q8 288 28 288T48 306V348ZM56 348V306Q56 288 76 288T96 306V348ZM104 348V306Q104 288 124 288T144 306V348ZM152 348V306Q152 288 172 288T192 306V348Z"/></g></svg><i>A<u>♣&#xFE0E;</u></i></button>
-        <h3><span class="l-ja">映像と照明</span><span class="l-en">Light and screen</span></h3>
-        <p><span class="l-ja">第2部では、ステージを囲むLEDビジョンと照明の演出が重なります。</span><span class="l-en">In Act II, the LED screens around the stage and the lighting join in.</span></p>
-      </div>
-    </div>
-    <p class="fine2"><span class="l-ja">イラストはイメージです。演目は公演によって変わることがあります。</span><span class="l-en">Illustrations are for atmosphere only. The program may vary by show.</span></p>
+      <h3 class="bd set"><span class="l-ja"><span>第一部</span><small>約三十分</small></span><span class="l-en"><span>Act One</span><small>about 30 minutes</small></span></h3>
+      <p class="w1"><span class="l-ja">トランプ</span><span class="l-en">CARDS</span></p>
+      <p class="w2"><b><span class="l-ja">コイン</span><span class="l-en">COINS</span></b><span><span class="l-ja">と、客席から<br>お借りしたもの</span><span class="l-en">and something<br>from your pocket</span></span></p>
+      <p class="pr"><span class="l-ja">テーブルがひとつ。使うのは、見慣れたトランプとコインです。途中で、客席の方にお手伝いをお願いしたり、持ち物をお借りしたりすることがあります。お借りしたものは、ちゃんとお返しします。</span><span class="l-en">One table, an ordinary deck of cards and a few coins. Along the way we may ask someone in the audience to lend a hand, or to lend us something. You will get it back.</span></p>
+      <p class="iv"><span class="l-ja">幕間　お席はそのままで</span><span class="l-en">Interval. Please keep your seat.</span></p>
+      <h3 class="bd set"><span class="l-ja"><span>第二部</span><small>約三十分</small></span><span class="l-en"><span>Act Two</span><small>about 30 minutes</small></span></h3>
+      <p class="w3"><span class="l-ja">映像と照明</span><span class="l-en">Light &amp; screen</span></p>
+      <p class="pr"><span class="l-ja">第一部とは別の演目です。ここからは、ステージを囲む四面のLEDビジョンと照明も加わります。</span><span class="l-en">A different program from Act One. From here on, the four LED screens around the stage and the lighting join in.</span></p>
+      <div class="ps"><p><span class="l-ja">ところで、最初のカードは<br class="sp">何でしたか。</span><span class="l-en">By the way, what was that first card?</span></p><button type="button" id="bback"><span class="l-ja">上に戻って確かめる ↑</span><span class="l-en">Go back and check ↑</span></button></div>
+      <p class="cf"><span class="l-ja">演目は、公演によって変わることがあります。</span><span class="l-en">The program may vary from show to show.</span></p>
+    </article></div>
   </div>
 </section>
 
@@ -572,26 +581,6 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
         <p><span class="l-ja">テーブルマジックは、本来ならすぐそばの数人しか見られない芸。B.B.S.では約300インチのメインビジョンに手元を映し、どの席からもカードやコインの動きを追えます。</span><span class="l-en">Table magic is usually seen only by the few people closest to the table. At B.B.S. the action is projected on a 300-inch main screen, so every seat can follow each card and coin.</span></p>
         <p><span class="l-ja">言葉がわからなくても楽しめるのもマジックの魅力。海外からのお客様もご一緒にどうぞ。</span><span class="l-en">Magic needs no translation — international guests are warmly welcome.</span></p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- SHOW -->
-<section id="show">
-  <div class="wrap">
-    <div class="head rv"><p class="en notranslate" translate="no">THE SHOW</p><h2><span class="l-ja">公演内容</span><span class="l-en">The Show</span></h2><span class="orn" aria-hidden="true">♣</span>
-      <p class="sub"><span class="l-ja">30分のステージを2回。同じお席のまま、第1部・第2部の両方をお楽しみください。</span><span class="l-en">Two 30-minute acts. Enjoy both from the same seat.</span></p></div>
-    <div class="acts">
-      <article class="act rv" data-n="I">
-        <p class="k notranslate" translate="no">ACT I</p>
-        <h3><span class="l-ja">第1部</span><span class="l-en">Act I</span><span class="min"><span class="l-ja">約30分</span><span class="l-en">approx. 30 min</span></span></h3>
-        <p><span class="l-ja">トランプ、コイン、お客様の持ち物。身近なものが、目の前で姿を変えていきます。客席に参加していただく場面もあります。</span><span class="l-en">Cards, coins, even your own belongings — everyday objects transform before your eyes. Some guests may be invited to take part.</span></p>
-      </article>
-      <article class="act rv" data-n="II">
-        <p class="k notranslate" translate="no">ACT II</p>
-        <h3><span class="l-ja">第2部</span><span class="l-en">Act II</span><span class="min"><span class="l-ja">約30分</span><span class="l-en">approx. 30 min</span></span></h3>
-        <p><span class="l-ja">第1部とは別の演目で構成。映像・照明の演出も重ねて、MAGICIAN’S NIGHT の夜を締めくくります。</span><span class="l-en">A completely different program from Act I, with video and lighting effects to close the night.</span></p>
-      </article>
     </div>
   </div>
 </section>
@@ -831,13 +820,13 @@ footer{border-top:1px solid var(--rule);padding-block:48px 36px;font-size:12.5px
     act0.style.setProperty('--tx',(-((e.clientY-r.top)/r.height-.5)*12).toFixed(1)+'deg');
   });
 
-  // four aces: each performs once when it comes into view, and again on every tap
-  var aces=[].slice.call(document.querySelectorAll('.ace'));
-  aces.forEach(function(a){a.addEventListener('click',function(){a.classList.toggle('go')})});
-  if('IntersectionObserver' in window&&!reduce){
-    var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){seen.unobserve(e.target);setTimeout(function(){e.target.classList.add('go')},500+aces.indexOf(e.target)%4*350);}})},{threshold:.6});
-    aces.forEach(function(a){seen.observe(a)});
-  }
+  // the playbill's own trick: the printed card is replaced only while it is scrolled out of sight
+  var bill=document.getElementById('bill'),bcard=document.getElementById('bcard');
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&e.boundingClientRect.bottom<0)bill.classList.add('sw')})}).observe(bcard);
+  document.getElementById('bback').addEventListener('click',function(){
+    bcard.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    if(!bill.classList.contains('sw'))setTimeout(function(){bill.classList.add('sw','now')},700);
+  });
 
   // mind reading: 16 cards, 4 yes/no questions. Card k is shown in round n when bit n of k is set,
   // so the four answers spell out k in binary. Each round's 8 cards are shuffled to hide the pattern.
