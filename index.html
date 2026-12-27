@@ -102,7 +102,7 @@ h2,h3,p,.tb dd,.cap,.step{word-break:auto-phrase}
 
 /* the card trick */
 #try .two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
-#try .txt{margin-top:18px}
+#try .txt{margin-top:18px}#tstep{scroll-margin-top:6px}#tbtns{min-height:54px}
 .say{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);min-height:15.5em}
 .say .step{font:700 clamp(19px,1.8vw,23px)/1.75 var(--mi);min-height:3.5em}
 .prog{display:flex;gap:8px;margin-top:14px}.prog i{width:34px;height:4px;background:var(--line)}.prog i.on{background:var(--ink)}
@@ -115,7 +115,7 @@ h2,h3,p,.tb dd,.cap,.step{word-break:auto-phrase}
 .pk i+i,.rf i+i{left:auto;top:auto;right:8%;bottom:5%;transform:rotate(180deg)}
 .pk svg,.rf svg{fill:currentColor;display:block}.pk i svg,.rf i svg{width:.62em;height:.7em}
 .pk>svg,.rf>svg{position:absolute;inset:0;margin:auto;width:42%;height:36%}
-.reveal{grid-column:1/-1;width:min(250px,60vw);perspective:1100px}
+.reveal{grid-column:1/-1;width:min(250px,60vw,30vh);perspective:1100px}
 .rin{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1);aspect-ratio:5/7}
 .reveal .rf,.reveal .rb{position:absolute;inset:0;width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .reveal .rf{transform:rotateY(180deg)}.reveal .rf i{font-size:34px}
@@ -123,7 +123,7 @@ h2,h3,p,.tb dd,.cap,.step{word-break:auto-phrase}
 .reveal.open .rin{transform:rotateY(180deg)}
 .reveal.wobble .rin{animation:wob .7s ease-in-out infinite alternate}@keyframes wob{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(-5px)}}
 @media(max-width:900px){#try .two{grid-template-columns:minmax(0,1fr)}.say{min-height:0}}
-@media(max-width:900px){.row-cards{max-width:460px}#try .fine{margin-top:18px}}@media(max-width:600px){.row-cards{gap:8px}.hero h1{font-size:min(54px,14vw)}#nf .btn{width:100%;max-width:none}}
+@media(max-width:900px){.row-cards{max-width:460px;align-content:start}#try .fine{margin-top:18px}}@media(max-width:600px){.row-cards{gap:8px}.hero h1{font-size:min(54px,14vw)}#nf .btn{width:100%;max-width:none}}
 
 /* access, questions, form */
 .acc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,3vw,44px);align-items:start}
@@ -168,7 +168,7 @@ footer .tb{margin-top:28px}footer .tb>div{padding:12px 0;font-size:15px}
 
 <header class="hd"><div class="wrap">
   <a class="wm notranslate" translate="no" href="#top">MAGICIAN’S NIGHT</a>
-  <nav aria-label="ページ内"><a href="#plans"><span class="l-ja">公演概要</span><span class="l-en">The show</span></a><a href="#venue"><span class="l-ja">会場</span><span class="l-en">Venue</span></a><a href="#access"><span class="l-ja">アクセス</span><span class="l-en">Access</span></a><a href="#faq"><span class="l-ja">よくある質問</span><span class="l-en">FAQ</span></a></nav>
+  <nav aria-label="ページ内"><a href="#plans"><span class="l-ja">公演概要</span><span class="l-en">The show</span></a><a href="#venue"><span class="l-ja">会場</span><span class="l-en">Venue</span></a><a href="#stay"><span class="l-ja">ご宿泊の方へ</span><span class="l-en">Hotel guests</span></a><a href="#access"><span class="l-ja">アクセス</span><span class="l-en">Access</span></a><a href="#faq"><span class="l-ja">よくある質問</span><span class="l-en">FAQ</span></a></nav>
   <button type="button" id="lang" aria-label="Language"><span class="l-ja">EN</span><span class="l-en">日本語</span></button>
   <a class="btn" data-s="nav" href="#notify"><span class="l-ja">先行案内</span><span class="l-en">Updates</span></a>
 </div></header>
@@ -241,6 +241,20 @@ footer .tb{margin-top:28px}footer .tb>div{padding:12px 0;font-size:15px}
     <p class="fine"><span class="l-ja">このページだけのお楽しみです。公演の演目ではありません。</span><span class="l-en">Just for this page. It is not part of the show.</span></p>
   </div>
   <div class="row-cards notranslate" translate="no" id="trow"></div>
+</div></section>
+
+<!-- STAY -->
+<section class="sec" id="stay"><div class="wrap two">
+  <h2><span class="l-ja">ご宿泊の方へ</span><span class="l-en">Staying at the hotel?</span></h2>
+  <div>
+    <p class="lead"><span class="l-ja"><span class="nb">グランドプリンスホテル</span><span class="nb">大阪ベイに</span><span class="nb">お泊まりなら、</span><span class="nb">会場は館内の</span><span class="nb">地下1階です。</span></span><span class="l-en">If you’re staying at Grand Prince Hotel Osaka Bay, the show is right downstairs on B1.</span></p>
+    <dl class="tb">
+      <div><dt><span class="l-ja">場所</span><span class="l-en">Where</span></dt><dd><span class="l-ja">B.B.S. Event Dining<br><span class="nb">館内のローソンと同じ、</span><span class="nb">地下1階にあります</span></span><span class="l-en">B.B.S. Event Dining<br>Floor B1, the same floor as the Lawson store</span></dd></div>
+      <div><dt><span class="l-ja">日程</span><span class="l-en">Dates</span></dt><dd data-s="stay"><span class="l-ja">近日発表。先行案内に登録すると、公演日が決まったときにメールで届きます</span><span class="l-en">To be announced. Sign up and we’ll email you when the dates are set</span></dd></div>
+      <div><dt><span class="l-ja">言葉</span><span class="l-en">Language</span></dt><dd><span class="l-ja">このページは英語でも読めます。公演で使う言葉は、決まりしだいお知らせします</span><span class="l-en">This page is in Japanese and English. We’ll announce the language of the show once it is decided</span></dd></div>
+      <div><dt><span class="l-ja">お部屋で</span><span class="l-en">In your room</span></dt><dd><span class="l-ja">スマートフォンで<a href="#try">カード当て</a>を試せます</span><span class="l-en">Try the <a href="#try">card trick</a> on your phone</span></dd></div>
+    </dl>
+  </div>
 </div></section>
 
 <!-- ACCESS -->
@@ -324,8 +338,9 @@ footer .tb{margin-top:28px}footer .tb>div{padding:12px 0;font-size:15px}
     try{localStorage.setItem('mn-lang',l)}catch(e){}
     langHooks.forEach(function(f){f()});
   }
+  var ROOM=/[?&]room\b/.test(location.search);   // opened from the QR card in the hotel
   var saved=null;try{saved=localStorage.getItem('mn-lang')}catch(e){}
-  var startLang=/^#en\b/.test(location.hash)?'en':(/^#ja\b/.test(location.hash)?'ja':(saved||'ja'));
+  var startLang=/^#en\b/.test(location.hash)?'en':(/^#ja\b/.test(location.hash)?'ja':(saved||(ROOM&&!/^ja/i.test(navigator.language||'ja')?'en':'ja')));
   document.getElementById('lang').addEventListener('click',function(){setLang(isEN()?'ja':'en')});
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -373,10 +388,13 @@ footer .tb{margin-top:28px}footer .tb>div{padding:12px 0;font-size:15px}
     clear();round=0;code=0;progress(0);
     st.innerHTML=L('1枚、決まりましたか？<br>声に出さず、覚えておいてください。','Have you picked one?<br>Keep it to yourself.');
     deal(shuffle(DECK.map(function(_,k){return k})));
-    row.style.minHeight='';later(function(){row.style.minHeight=row.offsetHeight+'px'},30);
+    row.style.minHeight='';if(innerWidth>900)later(function(){row.style.minHeight=row.offsetHeight+'px'},30);
     buttons([[L('覚えました','Got it'),function(){hideAll(ask)}]]);
   }
+  // on a phone the cards sit below the text: bring the question and the cards into one view
+  function view(){if(innerWidth<=900)later(function(){st.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},60)}
   function ask(){
+    view();
     var ids=[];for(var k=0;k<16;k++)if(k>>round&1)ids.push(k);
     progress(round);
     st.innerHTML=L('質問 ','Question ')+(round+1)+' / 4<br>'+L('この8枚の中に、あなたのカードはありますか？','Is your card among these eight?');
@@ -389,6 +407,7 @@ footer .tb{margin-top:28px}footer .tb>div{padding:12px 0;font-size:15px}
     hideAll(round<4?ask:reveal);
   }
   function reveal(){
+    view();
     var c=DECK[code];
     row.className='row-cards notranslate';
     row.innerHTML='<div class="reveal wobble" id="rv"><div class="rin"><div class="rb"></div><div class="rf'+(red(c)?' r':'')+'">'+face(c)+'</div></div></div>';
@@ -400,7 +419,8 @@ footer .tb{margin-top:28px}footer .tb>div{padding:12px 0;font-size:15px}
     },2600);
     later(function(){
       st.innerHTML=L('あなたが選んだのは、<br>'+cname(c)+' ですね。','Your card is<br>'+cname(c)+'.');
-      buttons([[L('もう一度','Again'),start,1]]);
+      var ct=document.getElementById('cta').querySelector('a');
+      buttons([[ct.innerText.replace(/[（(].*/,'').trim(),function(){ct.click()}],[L('もう一度','Again'),start,1]]);
     },3600);
   }
   start();
@@ -448,6 +468,7 @@ footer .tb{margin-top:28px}footer .tb>div{padding:12px 0;font-size:15px}
     if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('URL',u)});else prompt('URL',u);
   });
   setLang(startLang);
+  if(ROOM)addEventListener('load',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){document.getElementById('try').scrollIntoView({behavior:'instant'})})});
 })();
 </script>
 
